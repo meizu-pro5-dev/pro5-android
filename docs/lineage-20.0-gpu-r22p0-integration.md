@@ -1,6 +1,7 @@
 # PRO5 Android 13 r22p0 integration — 2026-09-06
 
-产品现默认选择 r22p0。整栈源码已接入，Luna 正在进行局部编译，随后执行 bacon。
+产品现默认选择 r22p0。整栈源码已接入并提交；Luna 已完成两轮局部编译，
+正在执行 `m bacon -j8`。
 尚无本候选的实机验证；旧版本设备通过记录不适用于本候选。
 
 ## 接入范围
@@ -43,7 +44,12 @@ bash tools/apply-lineage-20.0-patches.sh /root/pro5-android
 
 已通过：staging 两次、hardware installer 两次、patch installer 两次、
 完整 graphics 补丁队列临时 index 重放两次、patch SHA-256、shell 语法、
-产品 selector 默认/r15/非法值检查。局部图形模块构建由 Luna 执行后再进行 bacon。
+产品 selector 默认/r15/非法值检查。
+
+Luna 两轮图形/Camera3/OMX 局部构建成功（03:51、01:24）。第二轮验证了
+gralloc 仍安装到 `system/lib{,64}/hw`；SLSI flags 的 vendor 归属副作用已覆盖，
+输出中的旧 vendor gralloc 已由构建系统移除。双架构头文件静态断言通过。
+完整 bacon 已启动；本记录尚不代表 OTA 构建成功。
 
 - 局部日志：`/root/work/pro5-r22p0-graphics-camera-omx.log`
 - 整包日志：`/root/work/pro5-r22p0-bacon.log`
@@ -57,3 +63,6 @@ bash tools/apply-lineage-20.0-patches.sh /root/pro5-android
 各仓库 HEAD 重现；复现时还须应用记录的这两个原始补丁。
 
 实机验收仍需开机/合成、旋转、息屏唤醒、前后相机拍照录像、视频编解码及功耗回归。
+
+六仓库增量源码 bundle 已创建并校验，清单为本次记录目录的 `bundles.json`；
+`source-revisions.json` 和各 working patch 记录构建输入。未推送远端。
