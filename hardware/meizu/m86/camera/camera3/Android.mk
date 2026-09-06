@@ -59,7 +59,7 @@ endif
 
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH)/../libexynoscamera_m86 \
-    $(TOP)/hardware/meizu/m86/graphics/gralloc/a10-contract \
+    $(TOP)/$(M86_GRALLOC_CONTRACT_PATH) \
     $(TOP)/hardware/samsung_slsi-linaro/exynos/libcamera/74xx \
     $(TOP)/hardware/samsung_slsi-linaro/exynos/libcamera/74xx/JpegEncoderForCamera \
     $(TOP)/hardware/samsung_slsi-linaro/exynos/libcamera/common_v2 \

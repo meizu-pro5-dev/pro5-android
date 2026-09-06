@@ -95,7 +95,7 @@ static int fb_post(struct framebuffer_device_t* dev, buffer_handle_t buffer)
         return -EINVAL;
     }
 
-    // This Exynos mapper returns up to three plane addresses through vaddr.
+    // Consume the first plane; the array also accommodates the r15 mapper.
     void* buffer_vaddr[3] = {};
     int err = m->base.lock(&m->base, buffer,
             GRALLOC_USAGE_SW_READ_RARELY, 0, 0,

@@ -1,7 +1,8 @@
 # m86 r22p0 内核编译检查点 — 2026-09-06
 
 已完成隔离的 r22p0 内核移植、GPU 对象和完整 ARM64 Image 编译。
-这不是整栈升级完成或可刷机认证：产品仍使用 r15p0，用户态集成和实机测试待做。
+本页记录隔离内核阶段。后续已接入产品的 r22 整栈候选，见
+[整栈集成与编译记录](lineage-20.0-gpu-r22p0-integration.md)。实机测试尚未完成。
 
 ## 源码和基线
 
@@ -24,7 +25,7 @@
 
 - 增加 Kconfig/Kbuild r22 入口；保留避免通用 Midgard 重复链接的条件。
 - 新增 `cm_pro5_r22p0_defconfig` 和 `cm_pro5_raw_navigation_r22p0_defconfig`。
-  标准及 raw-navigation 原配置保持 r15p0，产品 BoardConfig 未切换。
+  标准及 raw-navigation 原配置保持 r15p0，此隔离阶段尚未切换产品 BoardConfig。
 - 迁移 m86 GPU min/max/screen-off override、CPU/GPU 解耦频率表、MIF floor/ceiling
   协调和释放逻辑，以及可选 NOC notifier 的编译保护。
 - 在 Linux 3.10 的 DMA-BUF 导入路径使用映射后的 DMA segment 长度，延续 r15 适配。
@@ -70,9 +71,12 @@ ARM32/ARM64 record layout，四次编译均成功：
 
 两种 ABI 上结果一致。候选头文件不能直接替换现有私有布局；仍须确认该 r22
 二进制实际要求的契约，而不能仅凭同一 SoC 或头文件名称宣告匹配。
-后续需统一审查 allocator/mapper、m86 framebuffer、HWC、Camera3
-`camera_m86_module.cpp`、OpenMAX `Exynos_OSAL_Android.cpp`，并保护 NV12M 修复。
-当前 `BoardConfigPlatform.mk` 把 a10-contract 头文件供给相关消费者。
+后续需统一审查 allocator/mapper、m86 framebuffer、HWC、默认启用的 native
+Camera3（`camera_m86_native3_module.cpp`、`libexynoscamera3_m86` 及其编译的
+`common_v2/ExynosCameraMemory.cpp`）、OpenMAX `Exynos_OSAL_Android.cpp`，并保护 NV12M 修复。
+`camera_m86_module.cpp` 属于旧备选路径，详见
+[S6 历史与 m86 额外适配差异](lineage-20.0-gpu-r22p0-s6-history-review.md)。
+隔离阶段的 `BoardConfigPlatform.mk` 把 a10-contract 头文件供给相关消费者。
 
 下一执行顺序：确认 r22 UMD 与候选 gralloc 的对应关系 → 在隔离图形工作树
 实现统一 handle 契约 → 构建和验证相关 HAL/媒体模块 → 成套 boot/system/OTA

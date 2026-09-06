@@ -65,7 +65,7 @@ LOCAL_CFLAGS += \
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
     $(TOP)/hardware/meizu/m86/camera/libhwjpeg_m86 \
-    $(TOP)/hardware/meizu/m86/graphics/gralloc/a10-contract \
+    $(TOP)/$(M86_GRALLOC_CONTRACT_PATH) \
     $(SLSI_CAMERA)/common_v2 \
     $(SLSI_CAMERA)/common_v2/SensorInfos \
     $(SLSI_CAMERA)/common_v2/Pipes2 \

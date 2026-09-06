@@ -1,0 +1,30 @@
+From d9fbb3f26416694ae85a39f922ea7bcaebc85925 Mon Sep 17 00:00:00 2001
+From: 404698-FDU <228693120+404698-FDU@users.noreply.github.com>
+Date: Sun, 6 Sep 2026 16:53:19 +0000
+Subject: [PATCH] hwc: follow the m86 GPU private-handle selector
+
+---
+ base/libhwc1/Android.mk | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/base/libhwc1/Android.mk b/base/libhwc1/Android.mk
+index 45ccfd9..9092efb 100644
+--- a/base/libhwc1/Android.mk
++++ b/base/libhwc1/Android.mk
+@@ -41,7 +41,7 @@ COMMON_C_INCLUDES := \
+ 
+ ifeq ($(TARGET_BOOTLOADER_BOARD_NAME),m86)
+ COMMON_C_INCLUDES := \
+-    $(TOP)/hardware/meizu/m86/graphics/gralloc/a10-contract \
++    $(TOP)/$(M86_GRALLOC_CONTRACT_PATH) \
+     $(COMMON_C_INCLUDES)
+ endif
+ 
+@@ -301,4 +301,3 @@ LOCAL_PROPRIETARY_MODULE := $(COMMON_PROPRIETARY_MODULE)
+ 
+ include $(TOP)/hardware/samsung_slsi-linaro/exynos/BoardConfigCFlags.mk
+ include $(BUILD_SHARED_LIBRARY)
+-
+-- 
+2.34.1
+
