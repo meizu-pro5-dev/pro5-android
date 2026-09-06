@@ -1,0 +1,41 @@
+From 51fc2f858c033896ce4e1a55093ce1b0aa1f99b2 Mon Sep 17 00:00:00 2001
+From: 404698-FDU <228693120+404698-FDU@users.noreply.github.com>
+Date: Sun, 6 Sep 2026 12:38:37 +0000
+Subject: [PATCH] openmax: keep ordinary NV12M chroma separate from metadata
+
+---
+ openmax/component/video/dec/Exynos_OMX_Vdec.c | 3 ++-
+ openmax/osal/Exynos_OSAL_Android.cpp          | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/openmax/component/video/dec/Exynos_OMX_Vdec.c b/openmax/component/video/dec/Exynos_OMX_Vdec.c
+index 802fb62..89ef490 100644
+--- a/openmax/component/video/dec/Exynos_OMX_Vdec.c
++++ b/openmax/component/video/dec/Exynos_OMX_Vdec.c
+@@ -783,7 +783,8 @@ OMX_BOOL Exynos_CSC_OutputData(OMX_COMPONENTTYPE *pOMXComponent, EXYNOS_OMX_DATA
+             {
+                 ExynosVideoMeta *pMeta = (ExynosVideoMeta *)bufferInfo.addr[2];
+ 
+-                if (pVideoDec->exynos_codec_updateExtraInfo != NULL)
++                if ((pMeta != NULL) &&
++                    (pVideoDec->exynos_codec_updateExtraInfo != NULL))
+                     pVideoDec->exynos_codec_updateExtraInfo(pOMXComponent, pMeta);
+             }
+ 
+diff --git a/openmax/osal/Exynos_OSAL_Android.cpp b/openmax/osal/Exynos_OSAL_Android.cpp
+index 5d2629f..83d3701 100644
+--- a/openmax/osal/Exynos_OSAL_Android.cpp
++++ b/openmax/osal/Exynos_OSAL_Android.cpp
+@@ -1227,6 +1227,12 @@ static OMX_ERRORTYPE lockBuffer(
+ 
+ #ifndef GRALLOC_VERSION0
+     pBufferInfo->addr[2] = graphicBuffer.get_video_metadata(bufferHandle);
++#else
++    /* Ordinary NV12M has only Y and interleaved UV planes. lockYCbCr's
++     * cr points inside UV, not to the private video metadata expected by
++     * decoder output. Preserve the third pixel plane of planar formats. */
++    if (priv_hnd->format == HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SP_M)
++        pBufferInfo->addr[2] = NULL;
+ #endif
+ 
+     lockCnt++;

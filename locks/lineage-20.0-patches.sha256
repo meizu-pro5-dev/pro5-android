@@ -1,10 +1,15 @@
 ba33f4a6560ebcf8b7c1f65dc3e574b4e549f35bfe266cde75a9735cbf20625d  patches/lineage-20.0/frameworks-av/0001-m86-checkpoint-validated-Android-12-baseline.patch
 13e43e21858b07fc0dcb0d0ad93e6f1e457381c84a5a38df235dc874c74858c9  patches/lineage-20.0/frameworks-av/0002-Camera-preserve-recording-stream-setup-errors.patch
 71260b84709b0c1cbbbc76a924e56e78f94c25ab3e36c6b95ce46b20d617a3ad  patches/lineage-20.0/hardware-interfaces/0001-m86-checkpoint-validated-Android-12-baseline.patch
+a5e0e491aada9483359306eaf256656f360c826c74e50cc60b0fdbd01501475f  patches/lineage-20.0/hardware-lineage-interfaces/0001-wifi-handle-newer-legacy-RTT-enum-values.patch
 c20d84dbeeeacad17af9e593aa0423b6df5439ed75c792c0f0ed952247e94848  patches/lineage-20.0/hardware-samsung-slsi-linaro-graphics/0001-m86-checkpoint-validated-Android-12-baseline.patch
 1b5e4e8df30f527caf844d3a7d7e59f6948b5c6b3a573b69db19ad29f5dbd927  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0001-openmax-honor-board-gralloc-private-ABI.patch
 74c58ce2d5b72294535bab03c962dad3d699d8dd1929f83233816803fb5cdcf2  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0002-videocodec-negotiate-MFC-AVC-controls.patch
 4a29fb23adb14c0c4ec9156d71a502f86a45460e2323ff932f6b40601ae1e749  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0003-openmax-use-frame-tags-for-MFC-v8-AVC-timestamps.patch
 917c641908fed69700de1291a0edc38fbbbee77aa4c81abae50b87019ffdce26  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0004-openmax-use-frame-tags-for-MFC-v9-AVC-timestamps.patch
+89f9fac05fe325d0419b5588d805b4471f80ba5960f7e1a57ce7375de9e68589  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0005-openmax-import-supported-m86-output-buffers.patch
+0166b0c4ed3547436d1064178dd62af9bcd5cedd5df56a75cf199d1188d4d3ef  patches/lineage-20.0/hardware-samsung-slsi-linaro-openmax/0006-openmax-keep-NV12M-chroma-separate-from-metadata.patch
 67f5f818abb2fc2c81e4a004f44d370810fb3e71fb6ab83a9e2d899e6fe17797  patches/lineage-20.0/packages-apps-Camera2/0001-m86-checkpoint-validated-Android-12-baseline.patch
 1067ca2095f6bde810953ff60478249966b59b2a2ee4f39f079976e9304ac9d5  patches/lineage-20.0/system-nfc/0001-m86-checkpoint-validated-Android-12-baseline.patch
+06d1689ce5a601c331292a16e4dd58af1d4cd817a950387c0482cc7d3ee81ae8  patches/lineage-20.0/build-make/0001-releasetools-hash-zero-blocks-as-bytes.patch
+c6653dbf37ea8445382e9e75093e13f6399752d277a84c03502201b17ca3925e  patches/lineage-20.0/bootable-recovery/0001-host-simulator-honor-explicit-build-fingerprints.patch

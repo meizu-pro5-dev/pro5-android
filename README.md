@@ -83,6 +83,10 @@ The [codec2 source checkpoint](docs/lineage-20.0-codec2-checkpoint.md) records
 the current fixes, reproducible patch queue, build/OTA checks and remaining
 hardware validation.
 
+The [power and preopt checkpoint](docs/lineage-20.0-power-checkpoint.md) adds
+the 1.5 GHz A57 baseline, power/constraint fixes, application preopt and NV12M
+metadata repair, with a validated full bacon build.
+
 ## Publication policy
 
 No proprietary library, stock firmware, device evidence, build output or
