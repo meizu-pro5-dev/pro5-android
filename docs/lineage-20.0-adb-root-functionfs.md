@@ -35,3 +35,16 @@ FFS_ACTIVE 下的无待处理 SETUP 写操作，返回 ESRCH，吻合实测日�
 以上是原内核问题的实测证据。修复内核尚需设备上 root/unroot、普通 adbd
 重启及 USB 重连回归，并确认描述符错误不再出现。现场记录不上传公开仓库。
 当前调试可用普通 ADB 配合 Magisk `su -c`，无需切换 adbd 身份。
+
+## 编译和待刷入候选
+
+完整 `m bootimage -j8` 编译通过（05:16），补丁临时 index 重放两次通过。
+当前手机 boot 已备份；使用手机 Magisk 的 magiskboot 重打包，仅替换 kernel。
+重解包核验 ramdisk.cpio 完全相同、kernel 与新 Image 完全相同，header 参数保留。
+
+- 备份 SHA-256：`14d656eb77e8c5e849bb7e9688a4d915daedb07229b8fc2506403ce846d7d13c`
+- 候选 SHA-256：`2489abd536e320e72b935459be7eb7332d246ba5b4162dd06833d6e3e484af2a`
+- 候选：本地证据目录 `boot-adb-fix.img`，手机 `/data/local/tmp/pro5-adb-kernel-fix/boot-adb-fix.img`。
+- 两镜像均为 25165824 字节，对应现场 bootimg 分区大小。
+
+尚未刷写 boot 分区；修复后的设备回归仍待完成。
