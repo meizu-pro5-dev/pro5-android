@@ -12,12 +12,12 @@
       path="device/meizu/m86"
       name="android_device_meizu_m86"
       remote="pro5-dev"
-      revision="lineage-20.0" />
+      revision="b6ac1deb39d94fd682d1e8068c13b690a3a064fb" />
   <project
       path="kernel/meizu/m86"
       name="android_kernel_meizu_m86"
       remote="pro5-dev"
-      revision="lineage-20.0" />
+      revision="487b9bb54f0d50cdf34acc9cba3f938a87535987" />
   <project
       path="vendor/meizu/m86"
       name="android_vendor_meizu_m86"
@@ -27,7 +27,7 @@
       path="hardware/samsung_slsi-linaro/exynos"
       name="android_hardware_samsung_slsi-linaro_exynos"
       remote="pro5-dev"
-      revision="lineage-20.0" />
+      revision="c8a092249cfc95ca6adb35573f7f04f2df38ce6c" />
 
   <!-- m86 Camera3 changes live in Exynos74xx; libcamera/34xx stays upstream. -->
 
