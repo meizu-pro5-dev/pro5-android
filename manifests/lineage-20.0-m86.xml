@@ -17,7 +17,7 @@
       path="kernel/meizu/m86"
       name="android_kernel_meizu_m86"
       remote="pro5-dev"
-      revision="487b9bb54f0d50cdf34acc9cba3f938a87535987" />
+      revision="f306bac5edbdca0b29c946d2ed55432bbece1858" />
   <project
       path="vendor/meizu/m86"
       name="android_vendor_meizu_m86"
