@@ -93,4 +93,9 @@ LOCAL_CFLAGS += \
     -DBACK_ROTATION=90 \
     -DFRONT_ROTATION=270
 
+# Requires the matching kernel OTF envelope fix and device acceptance.
+ifeq ($(M86_ENABLE_CAMERA_UHD_BRINGUP),true)
+LOCAL_CFLAGS += -DM86_CAMERA_UHD_BRINGUP
+endif
+
 include $(BUILD_SHARED_LIBRARY)

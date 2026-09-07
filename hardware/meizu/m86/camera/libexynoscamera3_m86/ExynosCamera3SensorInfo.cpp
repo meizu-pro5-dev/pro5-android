@@ -46,6 +46,9 @@ static int m86FrontPictureLut[][SIZE_OF_LUT] = {
 };
 
 static int m86RearPreviewList[][SIZE_OF_RESOLUTION] = {
+#ifdef M86_CAMERA_UHD_BRINGUP
+    {3840, 2160, SIZE_RATIO_16_9},
+#endif
     {1920, 1080, SIZE_RATIO_16_9},
     {1440, 1080, SIZE_RATIO_4_3},
     {1280, 720, SIZE_RATIO_16_9},
@@ -70,6 +73,14 @@ static int m86FrontPictureList[][SIZE_OF_RESOLUTION] = {
     {2592, 1458, SIZE_RATIO_16_9},
     {1920, 1080, SIZE_RATIO_16_9},
     {640, 480, SIZE_RATIO_4_3},
+};
+
+static int m86RearVideoList[][SIZE_OF_RESOLUTION] = {
+#ifdef M86_CAMERA_UHD_BRINGUP
+    {3840, 2160, SIZE_RATIO_16_9},
+#endif
+    {1920, 1080, SIZE_RATIO_16_9},
+    {1280, 720, SIZE_RATIO_16_9},
 };
 
 static int m86VideoList[][SIZE_OF_RESOLUTION] = {
@@ -257,14 +268,24 @@ static void initM86StaticMetadata(ExynosSensorInfoBase *info, bool front)
 ExynosCamera3SensorIMX230M86::ExynosCamera3SensorIMX230M86()
     : ExynosCamera3SensorInfoBase()
 {
+#ifdef M86_CAMERA_UHD_BRINGUP
+    maxPreviewW = 3840;
+    maxPreviewH = 2160;
+#else
     maxPreviewW = 1920;
     maxPreviewH = 1080;
+#endif
     /* Flyme keeps the aligned sensor envelope here and advertises the
      * active 5312-wide outputs through rearPictureList. */
     maxPictureW = 5344;
     maxPictureH = 4016;
+#ifdef M86_CAMERA_UHD_BRINGUP
+    maxVideoW = 3840;
+    maxVideoH = 2160;
+#else
     maxVideoW = 1920;
     maxVideoH = 1080;
+#endif
     maxSensorW = 5344;
     maxSensorH = 4016;
     sensorMarginW = 16;
@@ -291,8 +312,8 @@ ExynosCamera3SensorIMX230M86::ExynosCamera3SensorIMX230M86()
     rearPreviewListMax = ARRAY_LENGTH(m86RearPreviewList);
     rearPictureList = m86RearPictureList;
     rearPictureListMax = ARRAY_LENGTH(m86RearPictureList);
-    rearVideoList = m86VideoList;
-    rearVideoListMax = ARRAY_LENGTH(m86VideoList);
+    rearVideoList = m86RearVideoList;
+    rearVideoListMax = ARRAY_LENGTH(m86RearVideoList);
     rearFPSList = m86FpsList;
     rearFPSListMax = ARRAY_LENGTH(m86FpsList);
     thumbnailList = m86ThumbnailList;

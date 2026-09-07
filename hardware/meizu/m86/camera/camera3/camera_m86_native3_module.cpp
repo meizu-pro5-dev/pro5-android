@@ -141,6 +141,18 @@ int buildConservativeStaticInfo(int cameraId)
         HAL_PIXEL_FORMAT_YCbCr_420_888, 1440, 1080, 0,
         HAL_PIXEL_FORMAT_YCbCr_420_888, 1280, 720, 0,
     };
+#ifdef M86_CAMERA_UHD_BRINGUP
+    if (cameraId == kRearCameraId) {
+        for (int32_t format : {HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED,
+                               HAL_PIXEL_FORMAT_YCbCr_420_888}) {
+            streamConfigs.insert(streamConfigs.end(), {format, 3840, 2160,
+                    ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS_OUTPUT});
+            minFrameDurations.insert(minFrameDurations.end(),
+                    {format, 3840, 2160, 33333333LL});
+            stallDurations.insert(stallDurations.end(), {format, 3840, 2160, 0});
+        }
+    }
+#endif
     const int32_t rearJpegSizes[][2] = {
         {5312, 3984}, {5312, 2988}, {4160, 3120},
         {2656, 1992}, {1920, 1080},

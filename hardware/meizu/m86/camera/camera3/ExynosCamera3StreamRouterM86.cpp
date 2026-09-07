@@ -76,7 +76,11 @@ ExynosCamera3StreamRouterM86::classify(
         return rear || front ? ROLE_JPEG : ROLE_INVALID;
     }
 
-    if (!isProcessedSize(stream->width, stream->height))
+    if (!isProcessedSize(stream->width, stream->height)
+#ifdef M86_CAMERA_UHD_BRINGUP
+        && !(cameraId == 0 && stream->width == 3840 && stream->height == 2160)
+#endif
+        )
         return ROLE_INVALID;
 
     if ((stream->usage & GRALLOC_USAGE_HW_VIDEO_ENCODER) != 0 &&

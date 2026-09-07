@@ -135,4 +135,9 @@ LOCAL_SRC_FILES := \
     ../../../../samsung_slsi-linaro/exynos/libcamera/74xx/JpegEncoderForCamera/ExynosJpegEncoderForCamera.cpp
 
 include $(TOP)/hardware/samsung_slsi-linaro/exynos/BoardConfigCFlags.mk
+# Requires the matching kernel OTF envelope fix and device acceptance.
+ifeq ($(M86_ENABLE_CAMERA_UHD_BRINGUP),true)
+LOCAL_CFLAGS += -DM86_CAMERA_UHD_BRINGUP
+endif
+
 include $(BUILD_SHARED_LIBRARY)

@@ -213,7 +213,7 @@ status_t ExynosCamera3FrameFactoryPreviewM86::m_fillNodeGroupInfo(
     }
 
     const uint32_t frameCount = frame->getFrameCount();
-    if (m_cameraId == CAMERA_ID_BACK) {
+    {
         camera2_node_group nodeGroup3aa;
         camera2_node_group nodeGroupIsp;
         camera2_node_group nodeGroupDis;
@@ -239,8 +239,14 @@ status_t ExynosCamera3FrameFactoryPreviewM86::m_fillNodeGroupInfo(
         const bool preview4By3 =
                 static_cast<int64_t>(previewW) * 3 ==
                 static_cast<int64_t>(previewH) * 4;
-        fixedBayerCrop.w = 5312;
-        fixedBayerCrop.h = preview4By3 ? 3984 : 2988;
+        fixedBayerCrop.w = m_cameraId == CAMERA_ID_BACK ? 5312 :
+                (preview4By3 ? 2576 : 2560);
+        fixedBayerCrop.h = m_cameraId == CAMERA_ID_BACK ?
+                (preview4By3 ? 3984 : 2988) : (preview4By3 ? 1934 : 1440);
+        if (m_cameraId == CAMERA_ID_BACK && previewW == 3840 && previewH == 2160) {
+            fixedBayerCrop.w = 3840;
+            fixedBayerCrop.h = 2160;
+        }
         fixedBayerCrop.w = fixedBayerCrop.w < bayerSrc.w
                 ? fixedBayerCrop.w : ALIGN_DOWN(bayerSrc.w, CAMERA_BCROP_ALIGN);
         fixedBayerCrop.h = fixedBayerCrop.h < bayerSrc.h
@@ -254,7 +260,9 @@ status_t ExynosCamera3FrameFactoryPreviewM86::m_fillNodeGroupInfo(
         frame->getNodeGroupInfo(&nodeGroupIsp, PERFRAME_INFO_ISP);
         frame->getNodeGroupInfo(&nodeGroupDis, PERFRAME_INFO_DIS);
 
-        /* Keep the fixed, HAL1-proven M86 3AA graph. Camera3 cropRegion is
+        /* Both sensors share the fixed M86 3AA/ISP topology. The donor's
+         * front-camera BDS geometry does not match this firmware.
+         * Camera3 cropRegion is
          * applied later by PIPE_GSC; the
          * inline SCP node must never be reconfigured while streaming. */
         ExynosCameraNodeGroup3AA::updateNodeGroupInfo(
