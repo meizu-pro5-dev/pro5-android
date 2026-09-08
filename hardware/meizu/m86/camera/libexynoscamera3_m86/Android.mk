@@ -15,19 +15,18 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE := libexynoscamera3_m86
 LOCAL_MODULE_TAGS := optional
+LOCAL_HEADER_LIBRARIES := libbinder_headers libgui_headers
 LOCAL_PRELINK_MODULE := false
 LOCAL_MULTILIB := 32
 
 LOCAL_SHARED_LIBRARIES := \
     libutils \
     libcutils \
-    libbinder \
     liblog \
-    libcamera_client \
+    libm86camera_metadata \
     libcamera_metadata \
     libhardware \
     libui \
-    libgui \
     libsync \
     libexynosutils \
     libexynosv4l2 \
@@ -35,8 +34,7 @@ LOCAL_SHARED_LIBRARIES := \
     libion \
     libcsc \
     libexpat \
-    libc++ \
-    libpower
+    libc++
 
 LOCAL_WHOLE_STATIC_LIBRARIES := libhwjpeg_m86_static
 LOCAL_STATIC_LIBRARIES := libjpeg

@@ -25,7 +25,11 @@
 namespace {
 
 constexpr char kFlymeModulePath[] =
+#ifdef __ANDROID_VENDOR__
+        "/vendor/lib/hw/audio.primary.m86.flyme.so";
+#else
         "/system/lib/hw/audio.primary.m86.flyme.so";
+#endif
 constexpr char kHifiEnabledProperty[] = "persist.vendor.m86.hifi.enabled";
 constexpr char kHifiGainProperty[] = "persist.vendor.m86.hifi.gain";
 

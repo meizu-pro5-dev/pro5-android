@@ -52,9 +52,9 @@ LOCAL_CFLAGS += -DGRALLOC_MSCL_ALIGN_RESTRICTION -DGRALLOC_10B_ALIGN_RESTRICTION
 endif
 # Carry the pinned SLSI format/legacy-camera definitions into our own module.
 include hardware/samsung_slsi-linaro/exynos/BoardConfigCFlags.mk
-# That shared flags file also sets vendor ownership; retain the m86 module
-# location and linker namespace used by the existing allocator/mapper stack.
-LOCAL_PROPRIETARY_MODULE := false
+# Allocator and mapper load this hardware module through the vendor boundary.
+# libion_exynos is vendor-owned; a platform gralloc cannot link it with VNDK.
+LOCAL_PROPRIETARY_MODULE := true
 endif
 
 include $(BUILD_SHARED_LIBRARY)

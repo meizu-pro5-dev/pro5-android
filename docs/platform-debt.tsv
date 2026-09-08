@@ -3,3 +3,4 @@ M3	frameworks/base	patches/frameworks-base/0001-storage-respect-device-isolated-
 M8	hardware/nxp/nfc	patches/hardware-nxp-nfc/0001-reader-only-allow-disabling-ese-client-bridge.patch	reader/HCE stability passes without the undeclared NXP eSE service request	deferred
 M8	hardware/nxp/nfc	patches/hardware-nxp-nfc/0002-fw-download-pn547c2-container.patch	pn65T ROM hw-version 0x01 selects the PN547C2 firmware container instead of the PN80T default	deferred
 M8	system/nfc	patches/system-nfc/0001-dm-skip-unsupported-discovery-entries.patch	RF_DISCOVER completes on the PN547 NCI 1.0 firmware without the rejected KOVIO/B-prime discovery entries	deferred
+T20	hardware/nxp/nfc	device/meizu/m86/independent/patches/0001-nfc-vendor-discovery-compat.patch	PN547 discovery works without device filtering	device-owned hash-locked patch; A13 discovery/reboot passed

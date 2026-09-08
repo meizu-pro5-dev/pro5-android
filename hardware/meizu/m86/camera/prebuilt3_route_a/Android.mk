@@ -1,3 +1,5 @@
+# Legacy rollback engines are not part of the independent-vendor product.
+ifneq ($(M86_VENDOR_INDEPENDENT),true)
 # Copyright (C) 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
@@ -29,3 +31,5 @@ LOCAL_CFLAGS += \
     -DFRONT_ROTATION=270
 
 include $(BUILD_SHARED_LIBRARY)
+
+endif # M86_VENDOR_INDEPENDENT

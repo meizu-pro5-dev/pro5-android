@@ -1,3 +1,8 @@
+> **Treble development checkpoint:** see [build and validation status](docs/lineage-20.0-treble-checkpoint.md)
+> and the [paired manifest](manifests/lineage-20.0-treble-m86.xml). A13 has partial
+> device acceptance; A14 remains blocked. Historical instructions below describe
+> earlier products and are not a substitute for the Treble build instructions.
+
 # Meizu PRO 5 (`m86`) — LineageOS 20.0 / Android 13
 
 UNOFFICIAL. This project is not affiliated with or endorsed by Meizu,

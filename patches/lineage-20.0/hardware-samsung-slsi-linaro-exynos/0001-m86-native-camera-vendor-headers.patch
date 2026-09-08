@@ -1,0 +1,48 @@
+diff --git a/libcamera/74xx/hal3/ExynosCameraDefine.h b/libcamera/74xx/hal3/ExynosCameraDefine.h
+index 5ff4316..51d30f3 100644
+--- a/libcamera/74xx/hal3/ExynosCameraDefine.h
++++ b/libcamera/74xx/hal3/ExynosCameraDefine.h
+@@ -9,7 +9,11 @@
+ #include <hardware/camera.h>
+ #include <hardware/camera3.h>
+ #include <hardware/gralloc.h>
++#ifdef M86_NATIVE_HAL3
++#include <system/camera.h>
++#else
+ #include <camera/Camera.h>
++#endif
+ #include <camera/CameraParameters.h>
+ #include <camera/CameraMetadata.h>
+ #include <media/hardware/MetadataBufferType.h>
+diff --git a/libcamera/74xx/hal3/ExynosCameraScalableSensor.h b/libcamera/74xx/hal3/ExynosCameraScalableSensor.h
+index fd8b05e..0985ea9 100644
+--- a/libcamera/74xx/hal3/ExynosCameraScalableSensor.h
++++ b/libcamera/74xx/hal3/ExynosCameraScalableSensor.h
+@@ -25,7 +25,11 @@
+ #include <binder/MemoryHeapBase.h>
+ #include <hardware/camera.h>
+ #include <hardware/gralloc.h>
++#ifdef M86_NATIVE_HAL3
++#include <system/camera.h>
++#else
+ #include <camera/Camera.h>
++#endif
+ #include <camera/CameraParameters.h>
+ #include <media/hardware/MetadataBufferType.h>
+ 
+diff --git a/libcamera/common_v2/ExynosCameraFrameManager.h b/libcamera/common_v2/ExynosCameraFrameManager.h
+index 8f0866e..a8663b7 100644
+--- a/libcamera/common_v2/ExynosCameraFrameManager.h
++++ b/libcamera/common_v2/ExynosCameraFrameManager.h
+@@ -31,7 +31,11 @@
+ #include <binder/MemoryHeapBase.h>
+ #include <hardware/camera.h>
+ #include <hardware/gralloc.h>
++#ifdef M86_NATIVE_HAL3
++#include <system/camera.h>
++#else
+ #include <camera/Camera.h>
++#endif
+ #include <camera/CameraParameters.h>
+ #include <media/hardware/MetadataBufferType.h>
+ #include <map>

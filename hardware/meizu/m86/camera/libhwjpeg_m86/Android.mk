@@ -19,6 +19,7 @@ LOCAL_CFLAGS += -DLOG_TAG=\"exynos-libhwjpeg-m86\"
 
 LOCAL_HEADER_LIBRARIES := \
     libcutils_headers \
+    liblog_headers \
     libsystem_headers \
     libhardware_headers \
     libexynos_headers

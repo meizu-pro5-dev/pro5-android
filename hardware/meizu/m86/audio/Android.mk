@@ -11,6 +11,9 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE := audio.primary.m86
+ifeq ($(M86_VENDOR_INDEPENDENT),true)
+LOCAL_VENDOR_MODULE := true
+endif
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MODULE_TAGS := optional
 LOCAL_MULTILIB := 32

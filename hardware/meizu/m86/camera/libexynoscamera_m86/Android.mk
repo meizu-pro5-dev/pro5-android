@@ -1,3 +1,5 @@
+# Legacy rollback engines are not part of the independent-vendor product.
+ifneq ($(M86_VENDOR_INDEPENDENT),true)
 # Copyright (C) 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -132,3 +134,5 @@ LOCAL_SRC_FILES := \
 
 include $(TOP)/hardware/samsung_slsi-linaro/exynos/BoardConfigCFlags.mk
 include $(BUILD_SHARED_LIBRARY)
+
+endif # M86_VENDOR_INDEPENDENT

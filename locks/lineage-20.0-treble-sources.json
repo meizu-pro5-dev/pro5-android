@@ -1,0 +1,10 @@
+{
+  "branch": "lineage-20.0-treble",
+  "repositories": {
+    "device/meizu/m86": "855e6e62faca42e0ae02c29c214fe913eb8397e4",
+    "kernel/meizu/m86": "0da2e7eb86a4b8d29539cbd68613c04b78fa77f1",
+    "vendor/meizu/m86": "2873af739ad28150da82873c898e269f84c95fd8",
+    "hardware/samsung_slsi-linaro/exynos": "ae7125ddba428c2c62b1aba6b464891189f835e3"
+  },
+  "validation": "docs/lineage-20.0-treble-checkpoint.md"
+}

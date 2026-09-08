@@ -11,12 +11,14 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := camera.m86
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MODULE_TAGS := optional
+LOCAL_HEADER_LIBRARIES := libbinder_headers libgui_headers
 LOCAL_MULTILIB := 32
 
 ifeq ($(M86_USE_PREBUILT_EXYNOS_HAL3),true)
 LOCAL_SRC_FILES := camera_m86_prebuilt3_wrapper.cpp
 LOCAL_PROPRIETARY_MODULE := true
 else ifeq ($(M86_USE_NATIVE_EXYNOS_HAL3),true)
+LOCAL_VENDOR_MODULE := true
 LOCAL_SRC_FILES := \
     camera_m86_native3_module.cpp \
     ExynosCamera3StreamRouterM86.cpp
@@ -46,7 +48,10 @@ LOCAL_SHARED_LIBRARIES := \
 ifeq ($(M86_USE_PREBUILT_EXYNOS_HAL3),true)
 LOCAL_SHARED_LIBRARIES += libm86camera3_bridge libbinder libdl
 else ifeq ($(M86_USE_NATIVE_EXYNOS_HAL3),true)
-LOCAL_SHARED_LIBRARIES += libexynoscamera3_m86 libbinder
+# The native HAL uses in-process metadata helpers; libcamera_client and
+# libgui would pull framework-private interfaces across the vendor boundary.
+LOCAL_SHARED_LIBRARIES := $(filter-out libcamera_client libgui,$(LOCAL_SHARED_LIBRARIES))
+LOCAL_SHARED_LIBRARIES += libexynoscamera3_m86 libm86camera_metadata
 else ifeq ($(M86_STOCK_ENGINE),true)
 # Plan-3 experiment: link the HAL3 shell against the Flyme stock
 # libexynoscamera.so (recorded as DT_NEEDED libexynoscamera.so) instead of

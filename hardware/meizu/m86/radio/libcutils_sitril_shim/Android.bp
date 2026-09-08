@@ -4,6 +4,7 @@
 cc_library_shared {
     name: "libm86cutils_sitril_shim",
     owner: "meizu",
+    vendor_available: true,
     srcs: [
         "strdup16to8.cpp",
         "strdup8to16.cpp",
