@@ -4,3 +4,4 @@ M8	hardware/nxp/nfc	patches/hardware-nxp-nfc/0001-reader-only-allow-disabling-es
 M8	hardware/nxp/nfc	patches/hardware-nxp-nfc/0002-fw-download-pn547c2-container.patch	pn65T ROM hw-version 0x01 selects the PN547C2 firmware container instead of the PN80T default	deferred
 M8	system/nfc	patches/system-nfc/0001-dm-skip-unsupported-discovery-entries.patch	RF_DISCOVER completes on the PN547 NCI 1.0 firmware without the rejected KOVIO/B-prime discovery entries	deferred
 T20	hardware/nxp/nfc	device/meizu/m86/independent/patches/0001-nfc-vendor-discovery-compat.patch	PN547 discovery works without device filtering	device-owned hash-locked patch; A13 discovery/reboot passed
+T20-radio	hardware/ril	device/meizu/m86/independent/patches/0002-radio-legacy-hidl-1.4.patch	replace legacy SITRIL adapter with a complete modem implementation	conversion-tested-modem-features-partial

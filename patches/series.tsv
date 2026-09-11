@@ -4,3 +4,4 @@ hardware/nxp/nfc	patches/hardware-nxp-nfc/0001-reader-only-allow-disabling-ese-c
 hardware/nxp/nfc	patches/hardware-nxp-nfc/0002-fw-download-pn547c2-container.patch
 system/nfc	patches/system-nfc/0001-dm-skip-unsupported-discovery-entries.patch
 # LineageOS 20 Treble: device/meizu/m86/independent/source-patches.json owns NXP application; Exynos changes are committed in its paired branch.
+# T20 Radio 1.4: device/meizu/m86/independent/source-patches.json owns hardware/ril application.

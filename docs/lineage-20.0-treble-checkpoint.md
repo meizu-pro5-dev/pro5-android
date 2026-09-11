@@ -97,3 +97,8 @@ build copy. Offline packaging gates all pass; the host NFC discovery test
 passes. Git whitespace checks and Python/XML syntax checks pass.
 Raw logs, device identifiers, partition dumps, firmware and credentials are
 kept out of the published repositories.
+
+## Subsequent update
+
+See [PT update1](lineage-20.0-pt-update1.md) for the current pinned fixes,
+validation limits and current development partition layout.
